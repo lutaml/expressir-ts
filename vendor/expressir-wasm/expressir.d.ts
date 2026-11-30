@@ -45,4 +45,6 @@ export function validate_population_semantic(schema_wire: string, schema_index: 
 
 export function wire_schema(source: string): string;
 
+export function xref(schema_source: string, population_source: string): string;
+
 export function xsd_xml(schema_json: string): string;

@@ -45,7 +45,7 @@ test("population parse + validate", () => {
   assert.equal(validatePopulation(["NotE"], POPULATION).valid, false);
 });
 
-import { flattenSchema, parsePopulationRecovering } from "../src/runtime.ts";
+import { flattenSchema, parsePopulationRecovering, xref } from "../src/runtime.ts";
 
 test("flattenSchema returns the longform wire", () => {
   const repoWire = {
@@ -79,4 +79,35 @@ test("parsePopulationRecovering carries the envelope", () => {
   const bad = parsePopulationRecovering(junked);
   assert.equal(bad.ok, false);
   assert.equal(bad.consumed_upto, bad.error.offset);
+});
+
+
+test("xref renders the eengine cross-reference report", () => {
+  const schema = [
+    "SCHEMA xg;",
+    "ENTITY base; id : STRING; END_ENTITY;",
+    "ENTITY product SUBTYPE OF (base); note : STRING; END_ENTITY;",
+    "ENTITY holder; part : product; END_ENTITY;",
+    "END_SCHEMA;",
+    "",
+  ].join("\n");
+  const population = [
+    "ISO-10303-21;",
+    "HEADER;",
+    "FILE_SCHEMA(('XG'));",
+    "ENDSEC;",
+    "DATA;",
+    "#1=BASE('b1');",
+    "#2=PRODUCT('p1','n');",
+    "#3=HOLDER(#2);",
+    "ENDSEC;",
+    "END-ISO-10303-21;",
+    "",
+  ].join("\n");
+
+  const report = xref(schema, population);
+  assert.ok(report.startsWith("/* Schemata: XG */"), "banner");
+  assert.ok(report.includes("BASE.id: 'b1'"), "inherited attr");
+  assert.ok(report.includes("refs: #3<HOLDER>"), "refs");
+  assert.ok(report.includes("refs: <<None>>"), "none refs");
 });

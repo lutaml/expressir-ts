@@ -20,6 +20,7 @@ interface WasmExpressir {
   validate_population(entities_json: string, source: string): string;
   flatten_schema(repository_wire_json: string, root_id: string, longform_name: string): string;
   parse_population_recovering(source: string): string;
+  xref(schema_source: string, population_source: string): string;
 }
 
 export interface PopulationRecord {
@@ -159,4 +160,11 @@ export function flattenSchema(
  * (#627). */
 export function parsePopulationRecovering(source: string): RecoveredPopulation {
   return parseJson(wasm().parse_population_recovering(source), "recovery envelope");
+}
+
+/** Renders the eengine-style per-instance cross-reference report
+ * (eengine `--xref` parity): the report text over an EXPRESS schema
+ * and a Part 21 population. */
+export function xref(schemaSource: string, populationSource: string): string {
+  return wasm().xref(schemaSource, populationSource);
 }

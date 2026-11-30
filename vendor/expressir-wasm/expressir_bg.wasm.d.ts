@@ -28,6 +28,7 @@ export const expr_uos_xml: (a: number, b: number, c: number) => number;
 export const expr_validate_population: (a: number, b: number) => number;
 export const expr_validate_population_semantic: (a: number, b: number, c: number) => number;
 export const expr_version: () => number;
+export const expr_xref: (a: number, b: number) => number;
 export const expr_xsd_xml: (a: number) => number;
 export const flatten_schema: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
 export const format: (a: number, b: number, c: number) => [number, number, number, number];
@@ -46,6 +47,7 @@ export const uos_xml: (a: number, b: number, c: number, d: number, e: number, f:
 export const validate_population: (a: number, b: number, c: number, d: number) => [number, number, number, number];
 export const validate_population_semantic: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
 export const wire_schema: (a: number, b: number) => [number, number, number, number];
+export const xref: (a: number, b: number, c: number, d: number) => [number, number, number, number];
 export const xsd_xml: (a: number, b: number) => [number, number, number, number];
 export const parsanol_c_last_error: () => number;
 export const parsanol_c_parse: (a: bigint, b: number, c: number, d: number) => number;

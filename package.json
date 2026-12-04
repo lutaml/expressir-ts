@@ -1,6 +1,6 @@
 {
   "name": "@expressir/expressir",
-  "version": "2.5.2",
+  "version": "2.5.7",
   "description": "Expressir wasm runtime for TypeScript \u2014 EXPRESS schema parse, remark attach, format, check, and the ISO 10303-21 population via the expressir-rs wasm build",
   "type": "module",
   "main": "dist/runtime.js",

@@ -22,13 +22,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Rebuild the vendored wasm from the pinned submodule
-        run: npm run refresh-wasm
-      - name: Verify the vendor matches the pinned engine
+      # Verify the COMMITTED vendor against the pinned engine BEFORE
+      # rebuilding: after `refresh-wasm` rewrites vendor/expressir-wasm
+      # in the workspace this check can never fail, and the committed
+      # vendor drifted two engine generations while CI stayed green.
+      - name: Verify the committed vendor matches the pinned engine
         run: |
           test "$(cat vendor/expressir-wasm/BUILT_FROM | head -1)" \
             = "$(git -C expressir-rs rev-parse HEAD)" \
-            || { echo "vendor/expressir-wasm is stale: run scripts/refresh-wasm.sh"; exit 1; }
+            || { echo "vendor/expressir-wasm is stale: run scripts/refresh-wasm.sh and commit the result"; exit 1; }
+      - name: Rebuild the vendored wasm from the pinned submodule
+        run: npm run refresh-wasm
       - name: Install
         run: npm ci || npm install
       - name: Test
